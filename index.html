@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grundlagen — Fachinformatiker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <span class="header-tag">Lernmaterial</span>
+  <h1>CSS <span class="hl">Grundlagen</span></h1>
+  <p>Webseiten gestalten — Farben, Layouts und Animationen.</p>
+  
+</header>
+<div class="layout">
+<nav class="sidebar">
+  <div class="sidebar-label">Kapitel</div>
+  <button class="nav-btn active" data-tab="intro"><span class="nav-num">01</span>Was ist CSS?</button>
+  <button class="nav-btn" data-tab="einbinden"><span class="nav-num">02</span>CSS einbinden</button>
+  <button class="nav-btn" data-tab="selektoren"><span class="nav-num">03</span>Selektoren</button>
+  <button class="nav-btn" data-tab="farben"><span class="nav-num">04</span>Farben</button>
+  <button class="nav-btn" data-tab="schrift"><span class="nav-num">05</span>Schrift und Text</button>
+  <button class="nav-btn" data-tab="boxmodel"><span class="nav-num">06</span>Box Model</button>
+  <button class="nav-btn" data-tab="hintergrund"><span class="nav-num">07</span>Hintergründe und Rahmen</button>
+  <button class="nav-btn" data-tab="flexbox"><span class="nav-num">08</span>Flexbox</button>
+  <button class="nav-btn" data-tab="grid"><span class="nav-num">09</span>Grid</button>
+  <button class="nav-btn" data-tab="hover"><span class="nav-num">10</span>Hover und Animationen</button>
+  <button class="nav-btn" data-tab="responsive"><span class="nav-num">11</span>Responsive Design</button>
+  <button class="nav-btn" data-tab="tipps"><span class="nav-num">12</span>Tipps und Fehler</button>
+  <button class="nav-btn" data-tab="projekt"><span class="nav-num">13</span>Abschlussaufgabe</button>
+  <button class="nav-btn" data-tab="uebungen"><span class="nav-num">14</span>Übungsaufgaben</button>
+</nav>
+<main class="content-area">
+
+<!-- 1 -->
+<section class="tab-content active" id="tab-intro">
+  <h2 class="section-title">Was ist CSS?</h2>
+  <p class="section-subtitle">Die Sprache, die Webseiten schön macht</p>
+
+  <div class="slide">
+    <div class="slide-label">Kernaussage</div>
+    <h4>CSS in einem Satz</h4>
+    <p>CSS steht für <strong>Cascading Style Sheets</strong>. Es ist die Sprache, mit der wir bestimmen, wie eine Webseite aussieht: Farben, Schriftarten, Abstände, Layouts und Animationen.</p>
+    <p style="margin-top:0.8rem;">HTML beschreibt die Struktur (was steht auf der Seite). CSS beschreibt das Aussehen (wie sieht es aus).</p>
+  </div>
+
+  <h3>HTML ohne CSS vs. mit CSS</h3>
+  <p>Ohne CSS sieht jede Webseite gleich aus: schwarzer Text auf weißem Hintergrund, Times New Roman Schrift, alles untereinander. CSS macht daraus das, was du im Internet siehst: bunte Seiten mit schönen Layouts, Karten, Schatten und Hover Effekte.</p>
+
+  <h3>Wie sieht CSS aus?</h3>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">h1</span> {
+  <span class="prop">color</span>: <span class="val">blue</span>;
+  <span class="prop">font-size</span>: <span class="num">32</span><span class="unit">px</span>;
+}</div><div class="preview-result"><h1 style="color:blue;font-size:32px;font-family:serif;margin:0;">Überschrift</h1></div></div></div>
+
+  <h3>Der Aufbau einer CSS Regel</h3>
+  <p>Jede CSS Regel besteht aus drei Teilen:</p>
+  <pre><code><span class="sel">selektor</span> {
+  <span class="prop">eigenschaft</span>: <span class="val">wert</span>;
+}</code></pre>
+  <p>Der <strong>Selektor</strong> sagt, welches Element gestaltet wird. Die <strong>Eigenschaft</strong> sagt, was geändert wird. Der <strong>Wert</strong> sagt, wie es geändert wird. Jede Zeile endet mit einem Semikolon.</p>
+
+  <div class="note tip"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>Was bedeutet „Cascading"?</strong>Cascading heißt „kaskadierend" (wie ein Wasserfall). Wenn mehrere CSS Regeln auf das gleiche Element wirken, gewinnt die spezifischere Regel. Das lernen wir später genauer.</div></div>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">CSS</span><span class="sep">—</span><span class="desc">Cascading Style Sheets</span></div>
+    <div class="summary-row"><span class="key">Selektor</span><span class="sep">—</span><span class="desc">Welches Element wird gestaltet?</span></div>
+    <div class="summary-row"><span class="key">Eigenschaft</span><span class="sep">—</span><span class="desc">Was wird geändert? (z.B. color)</span></div>
+    <div class="summary-row"><span class="key">Wert</span><span class="sep">—</span><span class="desc">Wie wird es geändert? (z.B. blue)</span></div>
+    <div class="summary-note">HTML = Struktur. CSS = Aussehen. Jede Regel endet mit Semikolon.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Was bedeutet CSS?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Cascading Style Sheets. Die Sprache die bestimmt, wie eine Webseite aussieht.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Nenne die drei Teile einer CSS Regel.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Selektor (was wird gestaltet), Eigenschaft (was wird geändert), Wert (wie wird es geändert).</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Was ist der Unterschied zwischen HTML und CSS?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">HTML beschreibt die Struktur und den Inhalt (Überschriften, Absätze, Links). CSS beschreibt das Aussehen (Farben, Schriften, Abstände, Layouts).</div></details></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="tab-content" id="tab-einbinden">
+  <h2 class="section-title">CSS einbinden</h2>
+  <p class="section-subtitle">Drei Wege, CSS mit HTML zu verbinden</p>
+
+  <h3>1. Inline: Direkt am Element</h3>
+  <p>Mit dem <code>style</code> Attribut schreibst du CSS direkt in den HTML Tag. Das geht schnell, ist aber unübersichtlich und sollte nur für Einzelfälle benutzt werden.</p>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="str">"color: red;"</span><span class="tag">&gt;</span>
+  Roter Text
+<span class="tag">&lt;/p&gt;</span></div><div class="preview-result"><p style="color:red;margin:0;">Roter Text</p></div></div></div>
+
+  <h3>2. Internal: Im Head Bereich</h3>
+  <p>Mit einem <code>&lt;style&gt;</code> Tag im Head. Besser als Inline, weil alles an einem Ort steht. Aber das CSS gilt nur für diese eine Seite.</p>
+  <pre><code><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;style&gt;</span>
+    <span class="sel">p</span> {
+      <span class="prop">color</span>: <span class="val">red</span>;
+    }
+  <span class="tag">&lt;/style&gt;</span>
+<span class="tag">&lt;/head&gt;</span></code></pre>
+
+  <h3>3. External: Eigene CSS Datei</h3>
+  <p>Der beste Weg. Du schreibst dein CSS in eine eigene Datei (z.B. <code>style.css</code>) und verlinkst sie im Head. So kannst du das gleiche CSS auf mehreren Seiten benutzen.</p>
+  <pre><code><span class="comment">&lt;!-- Im Head der HTML Datei --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="attr">href</span>=<span class="str">"style.css"</span><span class="tag">&gt;</span></code></pre>
+
+  <div class="note warn"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg><div class="note-content"><strong>External ist Standard</strong>In der Praxis benutzt man fast immer eine externe CSS Datei. Inline und Internal sind für schnelle Tests ok, aber für echte Projekte immer External.</div></div>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">Inline</span><span class="sep">—</span><span class="desc">style="..." direkt am Tag (nur Einzelfälle)</span></div>
+    <div class="summary-row"><span class="key">Internal</span><span class="sep">—</span><span class="desc">&lt;style&gt; im Head (nur für eine Seite)</span></div>
+    <div class="summary-row"><span class="key">External</span><span class="sep">—</span><span class="desc">Eigene .css Datei mit &lt;link&gt; (Standard)</span></div>
+    <div class="summary-note">Immer External verwenden. Die CSS Datei liegt im gleichen Ordner wie die HTML Datei.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Erstelle eine Datei <code>style.css</code> im gleichen Ordner wie deine HTML Datei. Verlinke sie im Head.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> im Head einfügen.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Schreibe in die CSS Datei: <code>body { background-color: lightblue; }</code>. Was passiert?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Die ganze Seite bekommt einen hellblauen Hintergrund.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Warum ist External besser als Inline?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Weil man das CSS an einem Ort hat und es für mehrere Seiten verwenden kann. Inline muss man bei jedem Element einzeln schreiben.</div></details></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="tab-content" id="tab-selektoren">
+  <h2 class="section-title">Selektoren</h2>
+  <p class="section-subtitle">Welche Elemente sollen gestaltet werden?</p>
+
+  <h3>Element Selektor</h3>
+  <p>Gestaltet alle Elemente dieses Typs auf der Seite.</p>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">p</span> {
+  <span class="prop">color</span>: <span class="val">green</span>;
+}
+
+<span class="comment">/* Alle Absätze werden grün */</span></div><div class="preview-result"><p style="color:green;margin:0 0 4px;">Erster Absatz</p><p style="color:green;margin:0;">Zweiter Absatz</p></div></div></div>
+
+  <h3>Klassen Selektor</h3>
+  <p>Gestaltet nur Elemente mit einer bestimmten Klasse. Erinnerung aus dem HTML Kurs: Eine Klasse ist wie ein Straßenname, mehrere Elemente können die gleiche haben.</p>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="comment">/* Im CSS: Punkt vor dem Namen */</span>
+<span class="sel">.wichtig</span> {
+  <span class="prop">color</span>: <span class="val">red</span>;
+  <span class="prop">font-weight</span>: <span class="val">bold</span>;
+}
+
+<span class="comment">/* Im HTML: */</span>
+<span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="str">"wichtig"</span><span class="tag">&gt;</span>Rot!<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p&gt;</span>Normal.<span class="tag">&lt;/p&gt;</span></div><div class="preview-result"><p style="color:red;font-weight:bold;margin:0 0 4px;">Rot!</p><p style="margin:0;">Normal.</p></div></div></div>
+
+  <h3>ID Selektor</h3>
+  <p>Gestaltet ein einzelnes Element mit einer bestimmten ID. Erinnerung: Eine ID ist wie eine Hausnummer, sie kommt nur einmal vor.</p>
+  <pre><code><span class="comment">/* Im CSS: Raute vor dem Namen */</span>
+<span class="sel">#header</span> {
+  <span class="prop">background</span>: <span class="val">black</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+}</code></pre>
+
+  <h3>Spezifität: Wer gewinnt?</h3>
+  <p>Wenn mehrere Regeln auf das gleiche Element wirken, gewinnt die spezifischere. Die Reihenfolge von schwach nach stark:</p>
+  <table>
+    <tr><th>Selektor</th><th>Stärke</th><th>Beispiel</th></tr>
+    <tr><td>Element</td><td>Schwach</td><td><code>p { }</code></td></tr>
+    <tr><td>Klasse</td><td>Mittel</td><td><code>.wichtig { }</code></td></tr>
+    <tr><td>ID</td><td>Stark</td><td><code>#header { }</code></td></tr>
+    <tr><td>Inline</td><td>Am stärksten</td><td><code>style="..."</code></td></tr>
+  </table>
+
+  <div class="note tip"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>In der Praxis</strong>Benutze hauptsächlich Klassen. Sie sind flexibel genug für fast alles. IDs nur für Sonderfälle (z.B. Ankerlinks). Element Selektoren für grundlegende Sachen wie <code>body</code> oder <code>a</code>.</div></div>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">p { }</span><span class="sep">—</span><span class="desc">Element Selektor (alle p)</span></div>
+    <div class="summary-row"><span class="key">.name { }</span><span class="sep">—</span><span class="desc">Klassen Selektor (Punkt)</span></div>
+    <div class="summary-row"><span class="key">#name { }</span><span class="sep">—</span><span class="desc">ID Selektor (Raute)</span></div>
+    <div class="summary-note">Klassen sind der Standard. Spezifität: Element &lt; Klasse &lt; ID &lt; Inline.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Mache alle <code>&lt;h2&gt;</code> Überschriften blau.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>h2 { color: blue; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Erstelle eine Klasse <code>.highlight</code> die Text gelb hinterlegt. Wende sie auf zwei Absätze an.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">CSS: <code>.highlight { background-color: yellow; }</code><br>HTML: <code>&lt;p class="highlight"&gt;Text&lt;/p&gt;</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Ein Absatz hat <code>class="wichtig"</code> und gleichzeitig gilt <code>p { color: black; }</code> und <code>.wichtig { color: red; }</code>. Welche Farbe hat der Text?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Rot. Weil die Klasse (.wichtig) spezifischer ist als der Element Selektor (p).</div></details></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="tab-content" id="tab-farben">
+  <h2 class="section-title">Farben</h2>
+  <p class="section-subtitle">Vier Wege, Farben in CSS anzugeben</p>
+
+  <h3>1. Farbnamen</h3>
+  <p>CSS kennt 140 vordefinierte Farbnamen. Einfach aber begrenzt.</p>
+  <pre><code><span class="sel">p</span> { <span class="prop">color</span>: <span class="val">tomato</span>; }
+<span class="sel">h1</span> { <span class="prop">color</span>: <span class="val">steelblue</span>; }
+<span class="sel">body</span> { <span class="prop">background</span>: <span class="val">ivory</span>; }</code></pre>
+
+  <h3>2. Hex Codes</h3>
+  <p>Eine Raute gefolgt von 6 Zeichen (je 2 für Rot, Grün, Blau). Jede Stelle geht von 0 bis F. Das ist die gängigste Schreibweise.</p>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">h1</span> { <span class="prop">color</span>: <span class="val">#ff0000</span>; } <span class="comment">/* Rot */</span>
+<span class="sel">h2</span> { <span class="prop">color</span>: <span class="val">#00ff00</span>; } <span class="comment">/* Grün */</span>
+<span class="sel">h3</span> { <span class="prop">color</span>: <span class="val">#0071e3</span>; } <span class="comment">/* Blau */</span></div><div class="preview-result"><h1 style="color:#ff0000;font-size:20px;margin:0;">Rot</h1><h2 style="color:#00ff00;font-size:18px;margin:0;">Grün</h2><h3 style="color:#0071e3;font-size:16px;margin:0;">Blau</h3></div></div></div>
+
+  <h3>3. RGB</h3>
+  <p>Rot, Grün, Blau als Zahlen von 0 bis 255. Mit <code>rgba</code> kann man Transparenz hinzufügen (0 = unsichtbar, 1 = voll sichtbar).</p>
+  <pre><code><span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">rgb</span>(<span class="num">255</span>, <span class="num">0</span>, <span class="num">0</span>); }          <span class="comment">/* Rot */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">rgba</span>(<span class="num">255</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0.5</span>); }     <span class="comment">/* Rot, 50% transparent */</span></code></pre>
+
+  <h3>4. HSL</h3>
+  <p>Farbton (0 bis 360 Grad), Sättigung (0% bis 100%) und Helligkeit (0% bis 100%). Sehr intuitiv wenn man eine Farbe heller oder dunkler machen will.</p>
+  <pre><code><span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">0</span>, <span class="num">100%</span>, <span class="num">50%</span>); }       <span class="comment">/* Reines Rot */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">0</span>, <span class="num">100%</span>, <span class="num">80%</span>); }       <span class="comment">/* Helles Rot (Rosa) */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">0</span>, <span class="num">100%</span>, <span class="num">30%</span>); }       <span class="comment">/* Dunkles Rot */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">120</span>, <span class="num">100%</span>, <span class="num">50%</span>); }     <span class="comment">/* Grün */</span>
+<span class="sel">p</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">240</span>, <span class="num">100%</span>, <span class="num">50%</span>); }     <span class="comment">/* Blau */</span></code></pre>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">Farbnamen</span><span class="sep">—</span><span class="desc">red, blue, tomato (140 Stück)</span></div>
+    <div class="summary-row"><span class="key">Hex</span><span class="sep">—</span><span class="desc">#ff0000 (am häufigsten)</span></div>
+    <div class="summary-row"><span class="key">RGB</span><span class="sep">—</span><span class="desc">rgb(255, 0, 0) mit rgba für Transparenz</span></div>
+    <div class="summary-row"><span class="key">HSL</span><span class="sep">—</span><span class="desc">hsl(0, 100%, 50%) Farbton/Sättigung/Helligkeit</span></div>
+    <div class="summary-note">Hex ist am gängigsten. HSL ist am intuitivsten zum Anpassen.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Setze die Hintergrundfarbe deiner Seite auf <code>#f5f5f7</code>.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>body { background-color: #f5f5f7; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Mache alle Links in der Farbe <code>rgb(0, 113, 227)</code>.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>a { color: rgb(0, 113, 227); }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Was ist der Hex Code für reines Schwarz und reines Weiß?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Schwarz = <code>#000000</code> (alles auf 0). Weiß = <code>#ffffff</code> (alles auf Maximum).</div></details></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="tab-content" id="tab-schrift">
+  <h2 class="section-title">Schrift und Text</h2>
+  <p class="section-subtitle">Schriftarten, Größen und Textformatierung</p>
+
+  <h3>font-family: Schriftart wählen</h3>
+  <p>Du gibst eine Liste von Schriften an. Der Browser nimmt die erste die er hat. Am Ende steht immer eine Fallback Kategorie (serif, sans-serif oder monospace).</p>
+  <pre><code><span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="str">'Arial'</span>, <span class="str">'Helvetica'</span>, <span class="val">sans-serif</span>;
+}
+
+<span class="comment">/* serif = mit Serifen (z.B. Times) */</span>
+<span class="comment">/* sans-serif = ohne Serifen (z.B. Arial) */</span>
+<span class="comment">/* monospace = gleiche Breite (z.B. Courier) */</span></code></pre>
+
+  <h3>Google Fonts einbinden</h3>
+  <p>Google Fonts bietet hunderte kostenlose Schriften. Du bindest sie mit einem Link im Head ein:</p>
+  <pre><code><span class="comment">&lt;!-- Im Head --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">href</span>=<span class="str">"https://fonts.googleapis.com/css2?family=Poppins&amp;display=swap"</span>
+      <span class="attr">rel</span>=<span class="str">"stylesheet"</span><span class="tag">&gt;</span>
+
+<span class="comment">/* Im CSS */</span>
+<span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="str">'Poppins'</span>, <span class="val">sans-serif</span>;
+}</code></pre>
+
+  <div class="note warn"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg><div class="note-content"><strong>Datenschutz und Zuverlässigkeit</strong>Wenn du Google Fonts per Link einbindest, werden Daten an Google gesendet. In Deutschland kann das ein Datenschutzproblem sein (DSGVO). Außerdem: Wenn der Google Server mal nicht erreichbar ist, fehlt die Schrift. Besser: Die Schriftdateien herunterladen und auf dem eigenen Server hosten. Die Fallback Schrift am Ende der Liste sorgt dafür, dass im Notfall trotzdem eine ähnliche Schrift angezeigt wird.</div></div>
+
+  <h3>Schriftgröße und Einheiten</h3>
+  <table>
+    <tr><th>Einheit</th><th>Bedeutung</th><th>Beispiel</th></tr>
+    <tr><td><code>px</code></td><td>Pixel (fest)</td><td><code>font-size: 16px;</code></td></tr>
+    <tr><td><code>rem</code></td><td>Relativ zur Wurzel (html)</td><td><code>font-size: 1.2rem;</code></td></tr>
+    <tr><td><code>em</code></td><td>Relativ zum Elternelement</td><td><code>font-size: 1.5em;</code></td></tr>
+    <tr><td><code>%</code></td><td>Prozent vom Elternelement</td><td><code>font-size: 120%;</code></td></tr>
+  </table>
+
+  <h3>Weitere Texteigenschaften</h3>
+  <pre><code><span class="sel">p</span> {
+  <span class="prop">font-size</span>: <span class="num">16</span><span class="unit">px</span>;
+  <span class="prop">font-weight</span>: <span class="val">bold</span>;         <span class="comment">/* Fett */</span>
+  <span class="prop">font-style</span>: <span class="val">italic</span>;        <span class="comment">/* Kursiv */</span>
+  <span class="prop">text-align</span>: <span class="val">center</span>;        <span class="comment">/* Zentriert */</span>
+  <span class="prop">text-decoration</span>: <span class="val">underline</span>; <span class="comment">/* Unterstrichen */</span>
+  <span class="prop">line-height</span>: <span class="num">1.6</span>;           <span class="comment">/* Zeilenabstand */</span>
+  <span class="prop">letter-spacing</span>: <span class="num">1</span><span class="unit">px</span>;       <span class="comment">/* Buchstabenabstand */</span>
+}</code></pre>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">font-family</span><span class="sep">—</span><span class="desc">Schriftart (mit Fallback)</span></div>
+    <div class="summary-row"><span class="key">font-size</span><span class="sep">—</span><span class="desc">Größe (px, rem, em, %)</span></div>
+    <div class="summary-row"><span class="key">font-weight</span><span class="sep">—</span><span class="desc">bold, normal, oder 100 bis 900</span></div>
+    <div class="summary-row"><span class="key">text-align</span><span class="sep">—</span><span class="desc">left, center, right</span></div>
+    <div class="summary-row"><span class="key">line-height</span><span class="sep">—</span><span class="desc">Zeilenabstand (1.6 ist gut lesbar)</span></div>
+    <div class="summary-note">Google Fonts am besten selbst hosten. Immer eine Fallback Schrift angeben.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Setze die Schriftart des body auf Arial mit sans-serif als Fallback.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>body { font-family: 'Arial', sans-serif; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Mache alle h1 Überschriften 2rem groß und zentriert.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>h1 { font-size: 2rem; text-align: center; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Warum sollte man Google Fonts selbst hosten statt per CDN einbinden?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Wegen Datenschutz (DSGVO): Beim Laden von Google Servern werden Nutzerdaten an Google gesendet. Und wegen Zuverlässigkeit: Wenn der Google Server ausfällt, fehlt die Schrift.</div></details></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="tab-content" id="tab-boxmodel">
+  <h2 class="section-title">Box Model</h2>
+  <p class="section-subtitle">Wie jedes Element aufgebaut ist</p>
+
+  <p>Jedes HTML Element ist eine unsichtbare Box. Diese Box hat vier Schichten, von innen nach außen:</p>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Das Box Model</div>
+  <svg viewBox="0 0 480 260" style="width:100%;max-width:480px;display:block;margin:0.5rem auto 0.8rem;" xmlns="http://www.w3.org/2000/svg">
+    <style>.bm-text{font-family:'DM Sans',sans-serif;fill:#1d1d1f}.bm-label{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11px}</style>
+    <rect x="10" y="10" width="460" height="240" rx="8" fill="#ffecd2" stroke="#ff9500" stroke-width="1.5"/>
+    <text x="30" y="34" class="bm-label" fill="#b36b00">margin</text>
+    <rect x="50" y="50" width="380" height="160" rx="6" fill="#d4edda" stroke="#34c759" stroke-width="1.5"/>
+    <text x="70" y="74" class="bm-label" fill="#1a7a2e">border</text>
+    <rect x="90" y="90" width="300" height="80" rx="4" fill="#cce5ff" stroke="#0071e3" stroke-width="1.5"/>
+    <text x="110" y="114" class="bm-label" fill="#005bb5">padding</text>
+    <rect x="140" y="114" width="200" height="36" rx="4" fill="#fff" stroke="#d2d2d7" stroke-width="1"/>
+    <text x="200" y="137" text-anchor="middle" class="bm-label" fill="#1d1d1f" font-size="13">Inhalt (Content)</text>
+    <text x="240" y="240" text-anchor="middle" class="bm-text" font-size="10" fill="#86868b">Margin → Border → Padding → Inhalt</text>
+  </svg>
+  </div>
+
+  <div class="card"><div class="card-title">Content</div><p>Der eigentliche Inhalt: Text, Bilder usw. Größe mit <code>width</code> und <code>height</code>.</p></div>
+  <div class="card"><div class="card-title">Padding</div><p>Innenabstand zwischen Inhalt und Rahmen. Wie ein Polster im Karton.</p></div>
+  <div class="card"><div class="card-title">Border</div><p>Der Rahmen um das Element. Kann sichtbar oder unsichtbar sein.</p></div>
+  <div class="card"><div class="card-title">Margin</div><p>Außenabstand zu anderen Elementen. Hält Abstand zum Nachbarn.</p></div>
+
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">.card</span> {
+  <span class="prop">width</span>: <span class="num">200</span><span class="unit">px</span>;
+  <span class="prop">padding</span>: <span class="num">20</span><span class="unit">px</span>;
+  <span class="prop">border</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#0071e3</span>;
+  <span class="prop">margin</span>: <span class="num">16</span><span class="unit">px</span>;
+}</div><div class="preview-result"><div style="width:200px;padding:20px;border:2px solid #0071e3;margin:16px;font-family:sans-serif;font-size:13px;">Inhalt mit Padding, Border und Margin.</div></div></div></div>
+
+  <h3>box-sizing: border-box</h3>
+  <p>Normalerweise wird Padding und Border zur Breite dazu gerechnet. Ein Element mit <code>width: 200px</code> und <code>padding: 20px</code> ist dann in Wirklichkeit 240px breit. Das ist verwirrend. Mit <code>box-sizing: border-box</code> ist die Breite immer genau das was du angibst, Padding und Border werden reingerechnet.</p>
+  <pre><code><span class="comment">/* Am Anfang jeder CSS Datei */</span>
+<span class="sel">*</span> {
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}</code></pre>
+
+  <div class="note tip"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>Immer border-box</strong>Schreibe <code>* { box-sizing: border-box; }</code> an den Anfang jeder CSS Datei. Das spart später viel Ärger beim Berechnen von Breiten.</div></div>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">width / height</span><span class="sep">—</span><span class="desc">Breite / Höhe des Inhalts</span></div>
+    <div class="summary-row"><span class="key">padding</span><span class="sep">—</span><span class="desc">Innenabstand</span></div>
+    <div class="summary-row"><span class="key">border</span><span class="sep">—</span><span class="desc">Rahmen</span></div>
+    <div class="summary-row"><span class="key">margin</span><span class="sep">—</span><span class="desc">Außenabstand</span></div>
+    <div class="summary-row"><span class="key">box-sizing: border-box</span><span class="sep">—</span><span class="desc">Breite inkl. Padding + Border</span></div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Gib einem Absatz 20px Padding, einen grauen Rahmen und 16px Margin.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>p { padding: 20px; border: 1px solid gray; margin: 16px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Öffne die Entwicklertools (F12) und schaue dir das Box Model eines Elements an. Wo siehst du Margin, Padding und Border?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Im Tab „Computed" oder direkt im Element Tab. Das Box Model wird als verschachtelte farbige Kästen dargestellt: Orange = Margin, Grün = Border/Padding, Blau = Content.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Was macht <code>* { box-sizing: border-box; }</code>?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Es sorgt dafür, dass Padding und Border in die angegebene Breite eingerechnet werden. Ein Element mit width: 200px ist dann wirklich 200px breit, nicht mehr.</div></details></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="tab-content" id="tab-hintergrund">
+  <h2 class="section-title">Hintergründe und Rahmen</h2>
+  <p class="section-subtitle">Farben, Bilder, abgerundete Ecken und Schatten</p>
+
+  <h3>Hintergrundfarbe und Bild</h3>
+  <pre><code><span class="sel">.box</span> {
+  <span class="prop">background-color</span>: <span class="val">#f5f5f7</span>;
+  <span class="prop">background-image</span>: <span class="fn">url</span>(<span class="str">'bild.jpg'</span>);
+  <span class="prop">background-size</span>: <span class="val">cover</span>;     <span class="comment">/* Füllt den ganzen Bereich */</span>
+  <span class="prop">background-position</span>: <span class="val">center</span>;
+  <span class="prop">background-repeat</span>: <span class="val">no-repeat</span>;
+}</code></pre>
+
+  <h3>border-radius: Abgerundete Ecken</h3>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">.abgerundet</span> {
+  <span class="prop">border</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">#0071e3</span>;
+  <span class="prop">border-radius</span>: <span class="num">12</span><span class="unit">px</span>;
+  <span class="prop">padding</span>: <span class="num">16</span><span class="unit">px</span>;
+}
+
+<span class="sel">.kreis</span> {
+  <span class="prop">border-radius</span>: <span class="num">50</span><span class="unit">%</span>;
+}</div><div class="preview-result"><div style="border:2px solid #0071e3;border-radius:12px;padding:16px;margin-bottom:12px;font-family:sans-serif;font-size:13px;">Abgerundete Ecken</div><div style="width:60px;height:60px;background:#0071e3;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-family:sans-serif;font-size:11px;">Kreis</div></div></div></div>
+
+  <h3>box-shadow: Schatten</h3>
+  <pre><code><span class="sel">.karte</span> {
+  <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">4</span><span class="unit">px</span> <span class="num">12</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0.1</span>);
+  <span class="comment">/* x-versatz  y-versatz  weichzeichnung  farbe */</span>
+}</code></pre>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">background-color</span><span class="sep">—</span><span class="desc">Hintergrundfarbe</span></div>
+    <div class="summary-row"><span class="key">background-image</span><span class="sep">—</span><span class="desc">Hintergrundbild</span></div>
+    <div class="summary-row"><span class="key">border-radius</span><span class="sep">—</span><span class="desc">Abgerundete Ecken (50% = Kreis)</span></div>
+    <div class="summary-row"><span class="key">box-shadow</span><span class="sep">—</span><span class="desc">Schatten (x y blur farbe)</span></div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Erstelle eine Klasse <code>.karte</code> mit weißem Hintergrund, 12px border-radius und einem leichten Schatten.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.karte { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Mache ein Bild rund (Kreis) mit CSS.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>img { border-radius: 50%; }</code> Das Bild muss quadratisch sein, damit ein perfekter Kreis entsteht.</div></details></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="tab-content" id="tab-flexbox">
+  <h2 class="section-title">Flexbox</h2>
+  <p class="section-subtitle">Elemente nebeneinander anordnen</p>
+
+  <p>Normalerweise stehen Block Elemente untereinander. Mit Flexbox kannst du sie nebeneinander setzen und flexibel ausrichten.</p>
+
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">gap</span>: <span class="num">12</span><span class="unit">px</span>;
+}
+
+<span class="sel">.box</span> {
+  <span class="prop">background</span>: <span class="val">#0071e3</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+  <span class="prop">padding</span>: <span class="num">16</span><span class="unit">px</span>;
+  <span class="prop">border-radius</span>: <span class="num">8</span><span class="unit">px</span>;
+}</div><div class="preview-result"><div style="display:flex;gap:12px;"><div style="background:#0071e3;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;">Box 1</div><div style="background:#0071e3;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;">Box 2</div><div style="background:#0071e3;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;">Box 3</div></div></div></div></div>
+
+  <h3>Ausrichtung</h3>
+  <pre><code><span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;       <span class="comment">/* Horizontal: center, space-between, space-around */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;           <span class="comment">/* Vertikal: center, flex-start, flex-end */</span>
+  <span class="prop">gap</span>: <span class="num">16</span><span class="unit">px</span>;                      <span class="comment">/* Abstand zwischen Elementen */</span>
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;               <span class="comment">/* Umbrechen wenn kein Platz */</span>
+  <span class="prop">flex-direction</span>: <span class="val">column</span>;        <span class="comment">/* Untereinander statt nebeneinander */</span>
+}</code></pre>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">display: flex</span><span class="sep">—</span><span class="desc">Aktiviert Flexbox</span></div>
+    <div class="summary-row"><span class="key">justify-content</span><span class="sep">—</span><span class="desc">Horizontale Ausrichtung</span></div>
+    <div class="summary-row"><span class="key">align-items</span><span class="sep">—</span><span class="desc">Vertikale Ausrichtung</span></div>
+    <div class="summary-row"><span class="key">gap</span><span class="sep">—</span><span class="desc">Abstand zwischen Elementen</span></div>
+    <div class="summary-row"><span class="key">flex-wrap: wrap</span><span class="sep">—</span><span class="desc">Umbrechen wenn kein Platz</span></div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Setze drei Boxen nebeneinander mit Flexbox und 16px Abstand.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.container { display: flex; gap: 16px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Zentriere die Boxen horizontal und vertikal.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.container { display: flex; justify-content: center; align-items: center; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">c</span><span class="task-text">Was macht <code>flex-wrap: wrap</code>?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Wenn die Elemente nicht mehr in eine Zeile passen, brechen sie in die nächste Zeile um statt sich zusammenzuquetschen.</div></details></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="tab-content" id="tab-grid">
+  <h2 class="section-title">Grid</h2>
+  <p class="section-subtitle">Raster Layouts für komplexere Anordnungen</p>
+
+  <p>Grid ist wie ein Tabellenlayout, nur viel flexibler. Du definierst Zeilen und Spalten, und platzierst Elemente darin. Grid eignet sich besonders gut für Seitenlayouts.</p>
+
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>:
+    <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span>;
+  <span class="prop">gap</span>: <span class="num">12</span><span class="unit">px</span>;
+}
+
+<span class="comment">/* fr = fraction (Anteil) */</span>
+<span class="comment">/* 1fr 1fr 1fr = drei gleiche Spalten */</span></div><div class="preview-result"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;"><div style="background:#0071e3;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">1</div><div style="background:#34c759;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">2</div><div style="background:#ff9500;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">3</div><div style="background:#ff3b30;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">4</div><div style="background:#af52de;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">5</div><div style="background:#86868b;color:white;padding:16px;border-radius:8px;font-family:sans-serif;font-size:12px;text-align:center;">6</div></div></div></div></div>
+
+  <h3>Flexbox vs. Grid</h3>
+  <p><strong>Flexbox</strong> = Elemente in einer Richtung anordnen (Zeile oder Spalte). Gut für Navigationen, Karten nebeneinander, zentrieren.</p>
+  <p><strong>Grid</strong> = Elemente in zwei Richtungen anordnen (Zeilen UND Spalten). Gut für ganze Seitenlayouts, Bildergalerien, Dashboard Raster.</p>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">display: grid</span><span class="sep">—</span><span class="desc">Aktiviert Grid</span></div>
+    <div class="summary-row"><span class="key">grid-template-columns</span><span class="sep">—</span><span class="desc">Spalten definieren</span></div>
+    <div class="summary-row"><span class="key">1fr</span><span class="sep">—</span><span class="desc">Ein Anteil (fraction)</span></div>
+    <div class="summary-row"><span class="key">gap</span><span class="sep">—</span><span class="desc">Abstand zwischen Zellen</span></div>
+    <div class="summary-note">Flexbox = eine Richtung. Grid = zwei Richtungen.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Erstelle ein Grid mit 2 Spalten und 12px Abstand.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Wann nimmt man Flexbox, wann Grid?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Flexbox für eine Richtung (z.B. Navigation, Karten nebeneinander). Grid für zwei Richtungen (z.B. Seitenlayout mit Sidebar, Bildergalerie).</div></details></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="tab-content" id="tab-hover">
+  <h2 class="section-title">Hover und Animationen</h2>
+  <p class="section-subtitle">Interaktive Effekte mit CSS</p>
+
+  <h3>Hover Effekte</h3>
+  <p>Mit <code>:hover</code> kannst du bestimmen, was passiert wenn die Maus über ein Element fährt.</p>
+  <div class="preview"><div class="preview-header"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12l5-5v3h9V7l5 5-5 5v-3H7v3z"/></svg>Live Vorschau</div></div><div class="preview-body"><div class="preview-code"><span class="sel">.btn</span> {
+  <span class="prop">background</span>: <span class="val">#0071e3</span>;
+  <span class="prop">color</span>: <span class="val">white</span>;
+  <span class="prop">padding</span>: <span class="num">10</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span>;
+  <span class="prop">border-radius</span>: <span class="num">8</span><span class="unit">px</span>;
+  <span class="prop">transition</span>: <span class="num">0.2</span><span class="unit">s</span>;
+}
+
+<span class="sel">.btn:hover</span> {
+  <span class="prop">background</span>: <span class="val">#005bb5</span>;
+  <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">1.05</span>);
+}</div><div class="preview-result"><style>.demo-btn{background:#0071e3;color:white;padding:10px 24px;border-radius:8px;border:none;font-family:sans-serif;font-size:13px;cursor:pointer;transition:0.2s;display:inline-block;}.demo-btn:hover{background:#005bb5;transform:scale(1.05);}</style><button class="demo-btn">Hover mich</button></div></div></div>
+
+  <h3>transition: Sanfte Übergänge</h3>
+  <p><code>transition</code> sorgt dafür, dass Änderungen nicht abrupt passieren sondern sanft übergehen. Ohne transition springt die Farbe sofort um. Mit transition gleitet sie.</p>
+  <pre><code><span class="sel">a</span> {
+  <span class="prop">color</span>: <span class="val">#0071e3</span>;
+  <span class="prop">transition</span>: <span class="val">color</span> <span class="num">0.3</span><span class="unit">s</span> <span class="val">ease</span>;    <span class="comment">/* Was, wie lange, wie */</span>
+}
+<span class="sel">a:hover</span> {
+  <span class="prop">color</span>: <span class="val">#ff3b30</span>;
+}</code></pre>
+
+  <h3>Einfache Animation mit @keyframes</h3>
+  <pre><code><span class="sel">@keyframes</span> <span class="val">einblenden</span> {
+  <span class="sel">from</span> { <span class="prop">opacity</span>: <span class="num">0</span>; }
+  <span class="sel">to</span>   { <span class="prop">opacity</span>: <span class="num">1</span>; }
+}
+
+<span class="sel">.fade-in</span> {
+  <span class="prop">animation</span>: <span class="val">einblenden</span> <span class="num">0.5</span><span class="unit">s</span> <span class="val">ease</span>;
+}</code></pre>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">:hover</span><span class="sep">—</span><span class="desc">Maus fährt über das Element</span></div>
+    <div class="summary-row"><span class="key">transition</span><span class="sep">—</span><span class="desc">Sanfter Übergang (was, dauer, art)</span></div>
+    <div class="summary-row"><span class="key">transform: scale()</span><span class="sep">—</span><span class="desc">Element vergrößern/verkleinern</span></div>
+    <div class="summary-row"><span class="key">@keyframes</span><span class="sep">—</span><span class="desc">Eigene Animation definieren</span></div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Erstelle einen Button der beim Hover dunkler wird (mit transition).</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.btn { background: #0071e3; transition: 0.2s; }</code><br><code>.btn:hover { background: #005bb5; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Mache Links die beim Hover unterstrichen werden (statt immer).</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>a { text-decoration: none; }</code><br><code>a:hover { text-decoration: underline; }</code></div></details></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="tab-content" id="tab-responsive">
+  <h2 class="section-title">Responsive Design</h2>
+  <p class="section-subtitle">Webseiten die auf jedem Gerät gut aussehen</p>
+
+  <p>Responsive bedeutet: Die Seite passt sich automatisch an die Bildschirmgröße an. Auf dem Handy sieht sie anders aus als auf dem Desktop, aber beides ist gut lesbar.</p>
+
+  <h3>Der Viewport Meta Tag</h3>
+  <p>Den kennst du schon aus dem HTML Kurs. Ohne ihn zeigen Handys die Desktop Version in klein an.</p>
+  <pre><code><span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span></code></pre>
+
+  <h3>Media Queries</h3>
+  <p>Mit Media Queries sagst du: „Wenn der Bildschirm kleiner als X Pixel ist, dann benutze diese CSS Regeln."</p>
+  <pre><code><span class="comment">/* Normal (Desktop) */</span>
+<span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">gap</span>: <span class="num">16</span><span class="unit">px</span>;
+}
+
+<span class="comment">/* Ab 768px Breite oder kleiner (Tablet/Handy) */</span>
+<span class="sel">@media</span> (<span class="prop">max-width</span>: <span class="num">768</span><span class="unit">px</span>) {
+  <span class="sel">.container</span> {
+    <span class="prop">flex-direction</span>: <span class="val">column</span>;  <span class="comment">/* Untereinander statt nebeneinander */</span>
+  }
+}</code></pre>
+
+  <h3>Gängige Breakpoints</h3>
+  <table>
+    <tr><th>Gerät</th><th>Breakpoint</th></tr>
+    <tr><td>Handy</td><td><code>max-width: 480px</code></td></tr>
+    <tr><td>Tablet</td><td><code>max-width: 768px</code></td></tr>
+    <tr><td>Laptop</td><td><code>max-width: 1024px</code></td></tr>
+    <tr><td>Desktop</td><td>Alles darüber</td></tr>
+  </table>
+
+  <div class="note tip"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>Mobile First</strong>Viele Entwickler designen zuerst für Handys und fügen dann mit <code>min-width</code> Regeln für größere Bildschirme hinzu. Das nennt man „Mobile First".</div></div>
+
+  <div class="summary"><div class="summary-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Zusammenfassung</div>
+    <div class="summary-row"><span class="key">@media (max-width: ...)</span><span class="sep">—</span><span class="desc">Regeln ab bestimmter Breite</span></div>
+    <div class="summary-row"><span class="key">flex-direction: column</span><span class="sep">—</span><span class="desc">Untereinander auf kleinen Screens</span></div>
+    <div class="summary-row"><span class="key">Mobile First</span><span class="sep">—</span><span class="desc">Erst Handy, dann Desktop erweitern</span></div>
+    <div class="summary-note">Viewport Meta Tag nicht vergessen. F12 → Responsive Modus zum Testen.</div>
+  </div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Schreibe eine Media Query: Auf Screens unter 768px soll die Schriftgröße des body 14px sein.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>@media (max-width: 768px) { body { font-size: 14px; } }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Teste deine Seite im Responsive Modus (F12, dann das Handy Symbol). Wie sieht sie auf einem iPhone aus?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Öffne F12, klicke oben links auf das Gerätesymbol. Wähle ein Gerät (z.B. iPhone 14). Jetzt siehst du wie deine Seite auf dem Handy aussieht.</div></details></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="tab-content" id="tab-tipps">
+  <h2 class="section-title">Tipps und häufige Fehler</h2>
+  <p class="section-subtitle">Was Anfänger oft falsch machen</p>
+
+  <div class="card"><div class="card-title">1. Semikolon vergessen</div><p>Jede CSS Eigenschaft endet mit <code>;</code>. Ohne Semikolon werden alle folgenden Eigenschaften ignoriert.</p></div>
+  <div class="card"><div class="card-title">2. Punkt oder Raute vergessen</div><p>Klassen brauchen einen Punkt (<code>.name</code>), IDs eine Raute (<code>#name</code>). Ohne Punkt/Raute denkt CSS es ist ein HTML Element.</p></div>
+  <div class="card"><div class="card-title">3. CSS Datei nicht verlinkt</div><p>Wenn sich nichts ändert: Prüfe ob <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> im Head steht und der Dateiname stimmt.</p></div>
+  <div class="card"><div class="card-title">4. Spezifität nicht verstanden</div><p>Wenn eine Regel nicht wirkt, hat vielleicht eine spezifischere Regel gewonnen. ID schlägt Klasse. Klasse schlägt Element.</p></div>
+  <div class="card"><div class="card-title">5. Box Model vergessen</div><p>Wenn Elemente zu breit sind: <code>* { box-sizing: border-box; }</code> löst meistens das Problem.</p></div>
+
+  <h3>Nützliche Gewohnheiten</h3>
+  <div class="note tip"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>Browser Entwicklertools nutzen</strong>F12 ist dein bester Freund. Im Tab „Elements" kannst du CSS live ändern und sofort das Ergebnis sehen. Perfekt zum Experimentieren.</div></div>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben</div>
+    <div class="task"><div class="task-row"><span class="task-letter">a</span><span class="task-text">Was ist an diesem CSS falsch? <code>.box { color red; background: blue }</code></span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Zwei Fehler: 1. Doppelpunkt fehlt nach color. 2. Semikolon fehlt nach blue. Richtig: <code>.box { color: red; background: blue; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">b</span><span class="task-text">Öffne F12 auf einer Webseite, wähle ein Element und ändere im CSS Bereich eine Farbe. Was passiert?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Die Änderung wird sofort sichtbar. Beim Neuladen der Seite ist sie aber wieder weg, weil du nur temporär im Browser geändert hast, nicht in der Datei.</div></details></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="tab-content" id="tab-projekt">
+  <h2 class="section-title">Abschlussaufgabe</h2>
+  <p class="section-subtitle">Deine Hobby Seite mit CSS gestalten</p>
+
+  <div class="slide">
+    <div class="slide-label">Dein Projekt</div>
+    <h4>Hobby Seite aufhübschen</h4>
+    <p>Du nimmst deine HTML Seite aus dem HTML Kurs (die Hobby Seite) und gestaltest sie mit CSS. Erstelle eine eigene <code>style.css</code> Datei und verlinke sie.</p>
+  </div>
+
+  <div class="note warn"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg><div class="note-content"><strong>Spielregeln</strong>Eigene CSS Datei, keine KI, kein Copy Paste. Den HTML Code darfst du anpassen (Klassen hinzufügen), aber die Struktur soll bleiben.</div></div>
+
+  <div class="step"><div class="step-num">1</div><div class="step-body"><h4>CSS Datei erstellen</h4><p>Erstelle <code>style.css</code> im gleichen Ordner. Verlinke sie im Head. Starte mit <code>* { box-sizing: border-box; margin: 0; padding: 0; }</code></p></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Grundlegendes Styling</h4><p>Body: Schriftart setzen (z.B. Arial, sans-serif), Hintergrundfarbe, Textfarbe, line-height: 1.6.</p></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Header gestalten</h4><p>Dunkler Hintergrund, weiße Schrift, Padding, die Navigation als Flex Container mit gap.</p></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Links stylen</h4><p>Farbe ändern, Unterstrich entfernen (<code>text-decoration: none</code>), Hover Effekt hinzufügen.</p></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Sections und Karten</h4><p>Sections mit max-width und margin: 0 auto zentrieren. Bereiche mit Padding, border-radius und evtl. box-shadow versehen.</p></div></div>
+  <div class="step"><div class="step-num">6</div><div class="step-body"><h4>Tabelle und Formular</h4><p>Tabelle mit border-collapse, Zellen mit Padding. Eingabefelder mit border, border-radius, Padding. Button mit Hintergrundfarbe und Hover.</p></div></div>
+  <div class="step"><div class="step-num">7</div><div class="step-body"><h4>Footer</h4><p>Dunkler Hintergrund wie der Header, zentrierter Text, Padding.</p></div></div>
+  <div class="step"><div class="step-num">8</div><div class="step-body"><h4>Responsive machen</h4><p>Media Query für max-width: 768px. Navigation untereinander, kleinere Schrift, weniger Padding.</p></div></div>
+  <div class="step"><div class="step-num">9</div><div class="step-body"><h4>Feinschliff</h4><p>Hover Effekte, Transitions, Schatten. Im Responsive Modus (F12) testen.</p></div></div>
+
+  <div class="card" style="margin-top:1.5rem;"><div class="card-title">Bewertungskriterien</div><p>Externe CSS Datei · box-sizing: border-box · Schriftart und Farben gesetzt · Header und Footer gestylt · Navigation mit Flexbox · Links mit Hover · Tabelle und Formular gestylt · Mindestens eine Media Query · Transitions bei Hover · Sauberer, lesbarer Code</p></div>
+</section>
+
+<!-- 14 -->
+<section class="tab-content" id="tab-uebungen">
+  <h2 class="section-title">Übungsaufgaben</h2>
+  <p class="section-subtitle">30 Aufgaben zum Wiederholen — von leicht bis knifflig</p>
+
+  <h3 style="color:#34c759;">Leicht — Grundlagen</h3>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben 1 bis 10</div>
+    <div class="task"><div class="task-row"><span class="task-letter">1</span><span class="task-text">Mache den Hintergrund der Seite hellgrau (<code>#f5f5f7</code>).</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>body { background-color: #f5f5f7; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">2</span><span class="task-text">Setze die Textfarbe auf <code>#1d1d1f</code> und die Schriftart auf Arial.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>body { color: #1d1d1f; font-family: Arial, sans-serif; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">3</span><span class="task-text">Mache alle h1 Überschriften blau und zentriert.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>h1 { color: #0071e3; text-align: center; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">4</span><span class="task-text">Erstelle eine Klasse <code>.rot</code> die Text rot macht. Wende sie auf einen Absatz an.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">CSS: <code>.rot { color: red; }</code> HTML: <code>&lt;p class="rot"&gt;Text&lt;/p&gt;</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">5</span><span class="task-text">Entferne die Unterstreichung bei allen Links.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>a { text-decoration: none; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">6</span><span class="task-text">Gib allen Absätzen 16px Abstand nach unten.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>p { margin-bottom: 16px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">7</span><span class="task-text">Setze die Schriftgröße des body auf 16px und den Zeilenabstand auf 1.6.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>body { font-size: 16px; line-height: 1.6; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">8</span><span class="task-text">Gib einem Element mit der ID <code>header</code> einen schwarzen Hintergrund und weiße Schrift.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>#header { background-color: black; color: white; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">9</span><span class="task-text">Was ist der Hex Code für die Farbe Rot?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>#ff0000</code> — die ersten zwei Stellen (ff) sind Rot auf Maximum, Grün und Blau auf 0.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">10</span><span class="task-text">Schreibe die Farbe Weiß in RGB Schreibweise.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>rgb(255, 255, 255)</code> — alle drei Kanäle auf Maximum.</div></details></div>
+  </div>
+
+  <h3 style="color:#ff9500;">Mittel — Box Model und Layout</h3>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben 11 bis 20</div>
+    <div class="task"><div class="task-row"><span class="task-letter">11</span><span class="task-text">Erstelle eine Klasse <code>.karte</code> mit: 20px Padding, 1px grauem Rahmen, 12px abgerundeten Ecken und einem leichten Schatten.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.karte { padding: 20px; border: 1px solid #d2d2d7; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">12</span><span class="task-text">Mache ein Bild rund (Kreis).</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>img { border-radius: 50%; }</code> Das Bild muss quadratisch sein.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">13</span><span class="task-text">Zentriere einen Bereich mit max-width: 800px horizontal auf der Seite.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.container { max-width: 800px; margin: 0 auto; }</code> <code>margin: 0 auto</code> zentriert horizontal.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">14</span><span class="task-text">Setze drei Boxen mit Flexbox nebeneinander, 16px Abstand, und zentriere sie.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.container { display: flex; gap: 16px; justify-content: center; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">15</span><span class="task-text">Erstelle ein 3-Spalten Grid mit gleich breiten Spalten.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">16</span><span class="task-text">Style einen Button: Blaer Hintergrund, weiße Schrift, kein Rahmen, 12px Padding, 8px border-radius.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>button { background: #0071e3; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">17</span><span class="task-text">Gib allen Eingabefeldern: 1px Rahmen, 8px Padding, 6px border-radius, 100% Breite.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>input, textarea, select { border: 1px solid #d2d2d7; padding: 8px; border-radius: 6px; width: 100%; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">18</span><span class="task-text">Was macht <code>* { box-sizing: border-box; }</code>?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Padding und Border werden in die Breite eingerechnet. Ein Element mit width: 200px bleibt 200px breit, egal wie viel Padding es hat.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">19</span><span class="task-text">Style eine Tabelle: Rahmenlinien zusammenfassen, Zellen mit 8px Padding, Kopfzeile mit grauem Hintergrund.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>table { border-collapse: collapse; width: 100%; }</code><br><code>th, td { padding: 8px; border: 1px solid #d2d2d7; }</code><br><code>th { background: #f5f5f7; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">20</span><span class="task-text">Wann benutzt man Flexbox, wann Grid?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Flexbox: Eine Richtung (Navigation, Karten nebeneinander). Grid: Zwei Richtungen (Seitenlayout, Bildergalerie).</div></details></div>
+  </div>
+
+  <h3 style="color:#ff3b30;">Knifflig — Hover, Animationen, Responsive</h3>
+
+  <div class="tasks"><div class="tasks-header"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Aufgaben 21 bis 30</div>
+    <div class="task"><div class="task-row"><span class="task-letter">21</span><span class="task-text">Erstelle einen Button der beim Hover dunkler wird und leicht wächst. Mit sanftem Übergang.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.btn { background: #0071e3; color: white; padding: 10px 24px; border: none; border-radius: 8px; transition: 0.2s; cursor: pointer; }</code><br><code>.btn:hover { background: #005bb5; transform: scale(1.05); }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">22</span><span class="task-text">Links sollen beim Hover die Farbe wechseln (von blau zu rot) mit einer 0.3s Transition.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>a { color: #0071e3; transition: color 0.3s ease; }</code><br><code>a:hover { color: #ff3b30; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">23</span><span class="task-text">Karten sollen beim Hover einen stärkeren Schatten bekommen.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.karte { box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: box-shadow 0.2s; }</code><br><code>.karte:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.15); }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">24</span><span class="task-text">Schreibe eine Media Query: Unter 768px soll die Navigation untereinander statt nebeneinander sein.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>@media (max-width: 768px) { nav { flex-direction: column; } }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">25</span><span class="task-text">Schreibe eine Media Query: Unter 480px soll die Schriftgröße 14px sein und h1 soll 1.5rem sein.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>@media (max-width: 480px) { body { font-size: 14px; } h1 { font-size: 1.5rem; } }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">26</span><span class="task-text">Erstelle eine einfache Einblend Animation mit @keyframes (opacity von 0 auf 1).</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }</code><br><code>.fade-in { animation: einblenden 0.5s ease; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">27</span><span class="task-text">Was passiert wenn du <code>p { color: blue; }</code> und <code>.rot { color: red; }</code> hast, und ein Absatz beide hat?</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content">Der Absatz wird rot. Die Klasse (.rot) ist spezifischer als der Element Selektor (p) und gewinnt.</div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">28</span><span class="task-text">Erstelle einen Header der die volle Breite einnimmt, 60px hoch ist, dunkelgrau, mit weißer Schrift und horizontal zentriertem Text.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>header { width: 100%; height: 60px; background: #1d1d1f; color: white; display: flex; align-items: center; justify-content: center; }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">29</span><span class="task-text">Mache das 3-Spalten Grid responsiv: Unter 768px nur 1 Spalte.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }</code><br><code>@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }</code></div></details></div>
+    <div class="task"><div class="task-row"><span class="task-letter">30</span><span class="task-text">Erstelle einen kompletten Footer: Dunkler Hintergrund, weiße Schrift, 40px Padding, zentrierter Text, Links im Footer werden beim Hover heller.</span></div><details class="solution"><summary>Lösung anzeigen</summary><div class="sol-content"><code>footer { background: #1d1d1f; color: #f5f5f7; padding: 40px; text-align: center; }</code><br><code>footer a { color: #86868b; text-decoration: none; transition: color 0.2s; }</code><br><code>footer a:hover { color: white; }</code></div></details></div>
+  </div>
+
+  <div class="note tip" style="margin-top:1.5rem;"><svg class="icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="note-content"><strong>Alle 30 geschafft?</strong>Dann hast du die CSS Grundlagen drauf: Selektoren, Farben, Schriften, Box Model, Flexbox, Grid, Hover Effekte, Animationen und Responsive Design. Zusammen mit HTML hast du jetzt ein solides Fundament für die Webentwicklung.</div></div>
+</section>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
